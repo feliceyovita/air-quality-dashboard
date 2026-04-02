@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import seaborn as sns
 import streamlit as st
+from pathlib import Path
 
 sns.set(style="whitegrid")
 
@@ -19,7 +20,9 @@ st.set_page_config(
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv("all_data.csv")
+    base_dir = Path(__file__).parent
+    data_path = base_dir / "all_data.csv"
+    df = pd.read_csv(data_path)
     df["datetime"] = pd.to_datetime(df["datetime"])
     df.sort_values("datetime", inplace=True)
     df.reset_index(drop=True, inplace=True)
