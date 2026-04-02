@@ -1,0 +1,4 @@
+streamlit==1.40.1
+pandas==2.2.3
+matplotlib==3.10.8
+seaborn==0.13.2
